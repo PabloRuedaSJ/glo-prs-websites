@@ -1,5 +1,7 @@
 // Anonymized copy: name, links and photo are placeholders.
-export const base = '/psychologist-site/';
+import { withBase } from '../../../data/url';
+
+export const base = withBase('psychologist-site/');
 
 export const site = {
 	name: 'Nombre Apellido',

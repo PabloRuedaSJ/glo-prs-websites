@@ -1,10 +1,10 @@
 ---
 import PageBanner from '../prices/PageBanner.astro';
 import Button from '../ui/Button.astro';
-import { site, colors } from '../../content/constants.ts';
+import { site, base, colors } from '../../content/constants.ts';
 ---
 
-<PageBanner title="Contacta" img="/psychologist-site/img/contact-bg.jpg" top={false} />
+<PageBanner title="Contacta" img={`${base}img/contact-bg.jpg`} top={false} />
 <div class="wrap">
 	<h1>Contacta</h1>
 	<div class="cols">

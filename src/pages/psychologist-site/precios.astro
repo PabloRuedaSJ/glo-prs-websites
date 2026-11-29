@@ -1,4 +1,5 @@
 ---
+import { base } from '../../projects/psychologist-site/content/constants.ts';
 import BaseLayout from '../../projects/psychologist-site/layouts/BaseLayout.astro';
 import PageBanner from '../../projects/psychologist-site/components/prices/PageBanner.astro';
 import PriceCards from '../../projects/psychologist-site/components/prices/PriceCards.astro';
@@ -6,7 +7,7 @@ import Discount from '../../projects/psychologist-site/components/prices/Discoun
 ---
 
 <BaseLayout title="Precios - Lorem ipsum">
-	<PageBanner title="Precios" img="/psychologist-site/img/prices-bg.jpg" />
+	<PageBanner title="Precios" img={`${base}img/prices-bg.jpg`} />
 	<PriceCards />
 	<Discount />
 </BaseLayout>

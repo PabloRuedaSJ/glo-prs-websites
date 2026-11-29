@@ -1,9 +1,10 @@
 ---
 import { site } from '../../content/constants.ts';
+import { withBase } from '../../../../data/url';
 ---
 
 <footer>
-	<p>© {site.year} {site.name} - by <a href={import.meta.env.BASE_URL}>Pablo Rueda</a></p>
+	<p>© {site.year} {site.name} - by <a href={withBase('')}>Pablo Rueda</a></p>
 </footer>
 
 <style>

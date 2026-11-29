@@ -1,6 +1,7 @@
 ---
 import Card from '../ui/Card.astro';
-const img = (n: number) => `/psychologist-site/img/card${n}.jpg`;
+import { base } from '../../content/constants.ts';
+const img = (n: number) => `${base}img/card${n}.jpg`;
 ---
 
 <div class="content">
