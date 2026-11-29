@@ -1,0 +1,53 @@
+---
+import GenreButton from './GenreButton.astro';
+
+interface Props {
+    day?: string;
+    month?: string;
+    year?: string;
+    city?: string;
+    venue?: string;
+    footerText?: string;
+}
+
+const { day, month, year, venue, city, footerText } = Astro.props;
+---
+
+<div class="imprint">
+    <div class="date-place-line">
+        {day} · {month} · {year}<br>
+        {venue} · {city}
+    </div>
+    <GenreButton />
+
+</div>
+
+<p class="footer-text">
+    {footerText}
+</p>
+
+<style>
+    .imprint {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 26px;
+    }
+
+    .date-place-line {
+        font-size: 13px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+    }
+
+    .footer-text {
+        margin: 32px 0 0;
+        text-align: center;
+        font-size: 14px;
+        letter-spacing: 0.16em;
+        color: #9fc3a8;
+    }
+</style>

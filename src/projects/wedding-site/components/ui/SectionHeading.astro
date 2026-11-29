@@ -1,0 +1,52 @@
+---
+
+interface Props {
+    ordinal: string;
+    title?: string;
+    lede: string;
+    inverted?: boolean;
+    rule?: boolean;
+}
+
+const { ordinal, title, lede, inverted = false, rule = false } =
+    Astro.props as Props;
+---
+
+<div class:list={['heading', { inverted }]} data-reveal>
+    <div class="eyebrow">{ordinal}</div>
+    <h2>{title}</h2>
+    <p class="lede">{lede}</p>
+    {rule && <div class="filet"></div>}
+</div>
+
+<style>
+    .heading {
+        text-align: center;
+    }
+
+    h2 {
+        font-weight: 500;
+        font-size: clamp(34px, 6vw, 58px);
+        margin: 10px 0 0;
+        letter-spacing: -0.02em;
+    }
+
+    .filet {
+        width: 64px;
+        height: 1px;
+        background: var(--rule-strong);
+        margin: 22px auto 0;
+    }
+
+    .inverted .eyebrow {
+        color: #9fc3a8;
+    }
+
+    .inverted h2 {
+        color: var(--paper);
+    }
+
+    .inverted .lede {
+        color: var(--rule-strong);
+    }
+</style>

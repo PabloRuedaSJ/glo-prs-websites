@@ -1,0 +1,20 @@
+---
+import { site } from '../../content/constants.ts';
+---
+
+<footer>
+	<p>© {site.year} {site.name} - by <a href={import.meta.env.BASE_URL}>Pablo Rueda</a></p>
+</footer>
+
+<style>
+	footer {
+		display: flex;
+		justify-content: center;
+		height: 50px;
+		background: var(--purple);
+		color: white;
+	}
+	p { margin: 0; padding-top: 12px; font-size: 16px; }
+	a { color: white; border-bottom: 2px solid white; }
+	a:hover { color: #fad1e1; border-bottom-color: #fad1e1; }
+</style>

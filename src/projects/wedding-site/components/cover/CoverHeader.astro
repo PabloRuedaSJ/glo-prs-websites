@@ -1,0 +1,26 @@
+---
+
+interface Props {
+    leftText?: string;
+    rightText?: string;
+}
+
+const { leftText, rightText } = Astro.props;
+---
+
+<div class="box-header">
+    <span>{leftText}</span><span>{rightText}</span>
+</div>
+
+
+<style>
+    .box-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+    }
+
+</style>

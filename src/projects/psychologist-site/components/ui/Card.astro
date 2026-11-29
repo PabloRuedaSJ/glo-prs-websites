@@ -1,0 +1,25 @@
+---
+interface Props {
+	img: string;
+	color?: string;
+}
+const { img, color = '#FB68A2' } = Astro.props as Props;
+---
+
+<article class="card">
+	<div class="media" style={`background-image:url(${img});border-bottom:5px solid ${color}`}></div>
+	<div class="body"><slot /></div>
+</article>
+
+<style>
+	.card {
+		width: 100%;
+		min-height: 250px;
+		background: rgb(247, 245, 245);
+		box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
+	}
+	.media { height: 175px; background-size: cover; background-position: center; }
+	.body { padding: 16px 5%; }
+	.body :global(h3) { color: var(--purple-deep); font-size: 22px; font-weight: bold; line-height: 140%; margin-top: 0; }
+	.body :global(p) { font-size: 14px; line-height: 140%; margin-top: 0; }
+</style>

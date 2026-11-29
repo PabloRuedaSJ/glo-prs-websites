@@ -1,0 +1,39 @@
+---
+import CardSectionLayout from '../ui/CardSectionLayout.astro';
+import Card from '../ui/Card.astro';
+
+import { gifts, navigation } from '../../content/constants.ts';
+
+const chapter = navigation[3];
+const inverted = true;
+---
+
+<CardSectionLayout
+    id={chapter.id}
+    title={chapter.title}
+    chapter_label={`Cap. ${chapter.numeral} · ${chapter.nav}`}
+    ordinal={chapter.ordinal}
+    heading_lede={gifts.lede}
+    inverted={inverted}
+>
+    <Fragment slot="intro">{gifts.intro}</Fragment>
+
+    <Fragment slot="cards">
+        {
+            gifts.routes.map((route) => (
+                <Card
+                    title={route.title}
+                    highlighted={route.highlighted}
+                    highlightedSub={route.highlightedSub}
+                    buttonText={route.buttonText}
+                    buttonUrl={route.buttonUrl}
+                    inverted={inverted}
+                >
+                    <Fragment slot="text-content">{route.text}</Fragment>
+                </Card>
+            ))
+        }
+    </Fragment>
+
+    <Fragment slot="subnote">{gifts.subnote}</Fragment>
+</CardSectionLayout>

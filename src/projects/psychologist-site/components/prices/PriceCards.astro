@@ -1,0 +1,40 @@
+---
+import Card from '../ui/Card.astro';
+const img = (n: number) => `/psychologist-site/img/card${n}.jpg`;
+---
+
+<div class="content">
+	<div class="grid">
+		<Card img={img(1)}>
+			<h3>Lorem ipsum</h3>
+			<div class="inner">
+				<p class="grow">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam.</p>
+				<p class="price">Precio: 60 €</p>
+			</div>
+		</Card>
+		<Card img={img(3)}>
+			<h3>Dolor sit amet</h3>
+			<div class="inner">
+				<p class="grow">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident.</p>
+				<p class="price">Precio: 40 €</p>
+			</div>
+		</Card>
+		<Card img={img(2)}>
+			<h3>Consectetur</h3>
+			<p>Sunt in culpa qui officia deserunt mollit anim id est laborum, sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p>
+		</Card>
+	</div>
+</div>
+
+<style>
+	.content { padding-top: 25px; margin: 0 auto; max-width: 950px; width: 85%; }
+	.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; justify-items: center; }
+	.inner { display: flex; flex-direction: column; min-height: 200px; }
+	.grow { flex-grow: 1; margin-bottom: 0; }
+	.price { font-size: 18px !important; margin-bottom: 0; }
+	@media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+	@media (max-width: 675px) {
+		.content { max-width: 100%; width: 100%; }
+		.grid { grid-template-columns: 1fr; gap: 0; }
+	}
+</style>

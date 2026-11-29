@@ -1,0 +1,43 @@
+---
+import RsvpLayout from './RsvpLayout.astro';
+import RsvpCard from './RsvpCard.astro';
+import Photo from '../ui/Photo.astro';
+
+import PicIII from '../../content/pics/pic-3.png';
+import { navigation, rsvp } from '../../content/constants.ts';
+
+const chapter = navigation[5];
+
+const rsvpDeadlineLong = new Intl.DateTimeFormat('es-ES', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+}).format(new Date(`${rsvp.deadline}T00:00:00Z`));
+
+---
+
+<RsvpLayout
+    id={chapter.id}
+    title="Confirma tu papel"
+    chapter_label={`Cap. ${chapter.numeral} · ${chapter.nav}`}
+    ordinal={chapter.ordinal}
+    heading_lede={`Antes del ${rsvpDeadlineLong}. Después, el reparto se cierra.`}
+>
+    <Fragment slot="main_content">
+        <RsvpCard
+            stamp="Casting abierto"
+            intro="Nombre, acompañante, alergias, venenos y una canción que te anima a moverte."
+            cta_label="Confirmar asistencia"
+            cta_url={rsvp.url}
+        >
+        <Photo
+            src={PicIII}
+            alt="Mucha gente, 2025"
+            placeholder="Lámina III — Mucha gente"
+            caption="Lám. III — Os esperamos en la boda"
+            height="500px"
+        />
+        </RsvpCard>
+    </Fragment>
+</RsvpLayout>

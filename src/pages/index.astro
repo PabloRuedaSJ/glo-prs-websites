@@ -1,0 +1,36 @@
+---
+import { sites } from '../data/sites';
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Websites</title>
+		<style>
+			body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+			main { text-align: center; }
+			select { font-size: 1rem; padding: 0.5rem 1rem; min-width: 16rem; }
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>Websites</h1>
+			<select id="sites" disabled={sites.length === 0}>
+				<option value="" selected disabled>
+					{sites.length ? 'Selecciona una web…' : 'Sin webs todavía'}
+				</option>
+				{sites.map((s) => <option value={s.path}>{s.name}</option>)}
+			</select>
+		</main>
+		<script>
+			document.getElementById('sites')?.addEventListener('change', (e) => {
+				const path = (e.target as HTMLSelectElement).value;
+				if (path) location.href = path;
+			});
+		</script>
+	</body>
+</html>

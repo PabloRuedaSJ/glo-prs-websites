@@ -1,0 +1,28 @@
+---
+interface Props {
+	href?: string;
+	color: string;
+	type?: 'button' | 'submit';
+}
+const { href, color, type = 'button' } = Astro.props as Props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class="btn" style={`--c:${color}`} href={href} type={href ? undefined : type}><slot /></Tag>
+
+<style>
+	.btn {
+		display: inline-block;
+		padding: 5px 20px;
+		border-radius: 5px;
+		border: 2px solid var(--c);
+		background: var(--c);
+		color: white;
+		font-family: 'Ubuntu', sans-serif;
+		font-size: 24px;
+		cursor: pointer;
+		transition: background 0.15s, color 0.15s;
+	}
+	.btn:hover { background: white; color: var(--c); }
+	.btn:focus { outline: none; }
+</style>

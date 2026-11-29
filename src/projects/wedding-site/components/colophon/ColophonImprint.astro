@@ -1,0 +1,25 @@
+---
+interface Props {
+    names: string;
+    day: string;
+    monthRoman: string;
+    year: string;
+    edition: string;
+}
+
+const { names, day, monthRoman, year, edition } = Astro.props as Props;
+---
+
+<p class="imprint">
+    {names} · {day} · {monthRoman} · {year} · {edition}
+</p>
+
+<style>
+    .imprint {
+        margin: 18px 0 0;
+        font-size: 11.5px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #9fc3a8;
+    }
+</style>

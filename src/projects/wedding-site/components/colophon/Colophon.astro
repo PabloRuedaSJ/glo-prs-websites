@@ -1,0 +1,52 @@
+---
+import ColophonLayout from './ColophonLayout.astro';
+import ColophonNote from './ColophonNote.astro';
+import ColophonAcorn from './ColophonAcorn.astro';
+import ColophonImprint from './ColophonImprint.astro';
+import ColophonSecret from './ColophonSecret.astro';
+import ColophonCredit from './ColophonCredit.astro';
+
+import { colophon, couple, weddingDateAndPlace } from '../../content/constants.ts';
+---
+
+<ColophonLayout>
+    <Fragment slot="secret">
+        <ColophonSecret
+            eyebrow={colophon.secret.eyebrow}
+            title={colophon.secret.title}
+        >
+            <Fragment slot="myth">{colophon.secret.myth}</Fragment>
+            <Fragment slot="ps">{colophon.secret.ps}</Fragment>
+        </ColophonSecret>
+    </Fragment>
+
+    <Fragment slot="note">
+        <ColophonNote
+            fleuron={colophon.note.fleuron}
+            lede={colophon.note.lede}
+            text={colophon.note.text}
+        />
+    </Fragment>
+
+    <Fragment slot="trigger">
+        <ColophonAcorn symbol={colophon.acorn.symbol} label={colophon.acorn.label} />
+    </Fragment>
+
+    <Fragment slot="imprint">
+        <ColophonImprint
+            names={couple.names}
+            day={weddingDateAndPlace.day}
+            monthRoman={weddingDateAndPlace.monthRoman}
+            year={weddingDateAndPlace.year}
+            edition={colophon.edition}
+        />
+    </Fragment>
+
+    <Fragment slot="credit">
+        <ColophonCredit
+            text={colophon.credit.text}
+            githubUrl={colophon.credit.githubUrl}
+            linkedinUrl={colophon.credit.linkedinUrl}
+        />
+    </Fragment>
+</ColophonLayout>

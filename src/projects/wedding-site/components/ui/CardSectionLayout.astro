@@ -1,0 +1,78 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+    id: string;
+    title: string;
+    chapter_label: string;
+    ordinal: string;
+    heading_lede: string;
+    inverted?: boolean;
+}
+
+const { id, title, chapter_label, ordinal, heading_lede, inverted = false } = Astro.props as Props;
+
+const bgColor = inverted ? "var(--ink)" : "var(--paper-tint)";
+const introColor = inverted ? "var(--on-dark-soft)" : "var(--ink-soft)";
+const subNoteColor = inverted ? "#9fc3a8" : "var(--ink-soft)";
+
+---
+
+<section id={id} data-chapter={chapter_label} style={{ background: bgColor }}>
+    <div class="wrap">
+        <SectionHeading
+            ordinal={ordinal}
+            title={title}
+            lede={heading_lede} 
+            inverted={inverted}
+            rule
+        />
+        {Astro.slots.has('intro') && (
+            <p data-reveal class="intro" style={{ transitionDelay: ".5s", color: introColor }}>
+                <slot name="intro" />
+            </p>
+        )}
+        <div class="cards">
+            <slot name="cards" />
+        </div>
+
+        {Astro.slots.has('subnote') && (
+            <p data-reveal class="marginalia note" style={{ transitionDelay: ".2s", color: subNoteColor }}>
+                <slot name="subnote" />
+            </p>
+        )}
+    </div>
+</section>
+
+<style>
+    section {
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        padding: 100px 24px;
+    }
+
+    .intro {
+        text-align: center;
+        max-width: 56ch;
+        margin: 32px auto 0;
+        font-size: clamp(19px, 2.1vw, 22px);
+        text-wrap: pretty;
+    }
+
+    .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+    }
+
+    .cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 26px;
+        margin-top: 48px;
+    }
+
+    .note {
+        text-align: center;
+        margin: 34px 0 0;
+    }
+</style>

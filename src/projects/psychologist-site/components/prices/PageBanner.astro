@@ -1,0 +1,23 @@
+---
+interface Props {
+	title: string;
+	img: string;
+	top?: boolean;
+}
+const { title, img, top = true } = Astro.props as Props;
+---
+
+<div class:list={['banner', { top }]} style={`background-image:url(${img})`}>
+	<h1>{title}</h1>
+</div>
+
+<style>
+	.banner {
+		height: 35vh;
+		display: flex; align-items: center; justify-content: center;
+		background-size: cover; background-repeat: no-repeat; background-position: top;
+		border-bottom: solid 5px var(--purple);
+	}
+	.banner.top { margin-top: 50px; border-top: solid 5px var(--purple); }
+	h1 { margin: 0; text-align: center; font-weight: normal; color: white; font-size: 48px; text-shadow: 0 1px #2c2c2c; }
+</style>

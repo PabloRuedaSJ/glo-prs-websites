@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/** Framed plate. Without `src` it draws the slot reserved for the photo. */
+interface Props {
+    /** Image imported from `src/` (optimized by `astro:assets`). */
+    src?: ImageMetadata;
+    alt?: string;
+    /** Slot text while there is no photo yet. */
+    placeholder: string;
+    /** Plate caption. Omitted inside a layout without a figcaption. */
+    caption?: string;
+    height?: string;
+}
+
+const { src, alt = '', placeholder, caption, height = '300px' } = Astro.props as Props;
+const Tag = caption ? 'figure' : 'div';
+---
+
+<Tag class="photo">
+    <div class="mount" style={`--photo-h:${height}`}>
+        {
+            src ? (
+                <Image
+                    src={src}
+                    alt={alt}
+                    widths={[480, 800, 1200]}
+                    sizes="(max-width: 700px) 100vw, 50vw"
+                    loading="lazy"
+                    decoding="async"
+                />
+            ) : (
+                <div class="slot">{placeholder}</div>
+            )
+        }
+    </div>
+    {caption && <figcaption>{caption}</figcaption>}
+</Tag>
+
+<style>
+    .photo {
+        margin: 0;
+        min-width: 0;
+        box-sizing: border-box;
+        border: 1px solid var(--rule-strong);
+        padding: 10px;
+        background: #ffffff66;
+        height: 100%;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: var(--photo-h);
+        min-height: var(--photo-h);
+        object-fit: cover;
+    }
+
+    .slot {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 16px;
+        height: var(--photo-h);
+        min-height: var(--photo-h);
+        border: 1px dashed var(--rule-dotted);
+        color: var(--ink-faint);
+        font-style: italic;
+        text-wrap: pretty;
+    }
+
+    figcaption {
+        font-size: 12.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-top: 12px;
+        padding-bottom: 2px;
+    }
+</style>

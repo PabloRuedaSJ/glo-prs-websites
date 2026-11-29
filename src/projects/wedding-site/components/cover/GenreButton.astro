@@ -1,0 +1,33 @@
+---
+import { bookGenres } from '../../content/constants.ts';
+---
+
+<button
+        data-genre
+        data-genres={JSON.stringify(bookGenres)}
+        type="button"
+        title="Toca para cambiar de género"
+    >
+        {bookGenres[0]}
+</button>
+
+<style>
+    [data-genre] {
+        animation: bkStamp 0.9s var(--ease) both;
+        font-family: var(--serif);
+        cursor: pointer;
+        background: transparent;
+        border: 1.5px solid var(--accent);
+        color: var(--accent);
+        border-radius: 999px;
+        padding: 12px 26px;
+        font-size: 13.5px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        transform: rotate(-7deg);
+    }
+
+    [data-genre]:hover {
+        background: #9c5a3c14;
+    }
+</style>

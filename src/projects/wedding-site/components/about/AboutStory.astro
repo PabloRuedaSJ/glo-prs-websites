@@ -1,0 +1,55 @@
+---
+interface Props {
+    bride: string;
+    groom: string;
+    /** Day of the month of the wedding. */
+    day: string;
+    /** Month of the wedding, as text. */
+    month: string;
+    year: string;
+
+}
+
+const { bride, groom, day, month, year } = Astro.props as Props;
+---
+
+<div class="column">
+    <p>
+        <span data-cap>H</span>ace mucho tiempo, en una exótica ciudad, vivía
+        una hermosa mujer de nombre {bride}...
+    </p>
+    <p>
+        Vamos a asumir que el resto de la historia lo conoceis. 
+    </p>
+    <p>
+        ¡NOS CASAMOS! Después de más de una decada, un "break" de cuatro años y perseguir a {bride} por 
+        tres paises, los trucos mentales de {groom} han funcionado. {bride} le ha pedido matrimonio.
+    </p>
+    <p>
+        Así que nos acercamos al punto álgido de la historia, justo antes de comer felices y vivir perdices.
+        Aquí entras tú. <span data-underline>Te necesitamos</span> para hacer de la boda una fiesta inolvidable y 
+        el segundo día más feliz en la vida de {groom} (porque el primero fue la pedida).
+    </p>
+</div>
+
+<style>
+    .column {
+        flex: 3 1 420px;
+        min-width: 0;
+    }
+
+    .column p {
+        margin: 20px 0 0;
+        text-wrap: pretty;
+    }
+
+    /* Drop cap: changes letter when clicked. */
+    [data-cap] {
+        float: left;
+        font-size: 76px;
+        line-height: 0.78;
+        padding: 6px 12px 0 0;
+        color: var(--ink);
+        cursor: pointer;
+    }
+</style>

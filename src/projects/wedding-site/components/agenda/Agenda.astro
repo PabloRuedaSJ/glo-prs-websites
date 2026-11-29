@@ -1,0 +1,34 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import AgendaLayout from './AgendaLayout.astro';
+import AgendaEntry from './AgendaEntry.astro';
+import { agenda, navigation} from '../../content/constants.ts';
+
+const chapter = navigation[2];
+
+---
+
+<AgendaLayout id={chapter.id} chapterLabel={`Cap. ${chapter.numeral} · ${chapter.nav}`}>
+    <Fragment slot="heading">
+        <SectionHeading
+            ordinal={chapter.ordinal}
+            title={chapter.title}
+            lede="Cronología de los hechos"
+            rule
+        />
+    </Fragment>
+
+    <Fragment slot="list">
+        {
+            agenda.map((entry) => (
+                <AgendaEntry
+                    time={entry.time}
+                    title={entry.title}
+                    aside={entry.aside}
+                    text={entry.text}
+                />
+            ))
+        }
+    </Fragment>
+
+</AgendaLayout>

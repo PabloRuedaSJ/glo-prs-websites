@@ -1,0 +1,57 @@
+---
+interface Props {
+    time: string;
+    title: string;
+    aside?: string;
+    text: string;
+}
+
+const { time, title, aside, text } = Astro.props;
+---
+
+<li data-reveal>
+    <div class="time">{time}</div>
+    <div class="body">
+        <div class="what">
+            {title}
+            {aside && <span class="aside">{aside}</span>}
+        </div>
+        <p set:html={text} />
+    </div>
+</li>
+
+<style>
+    li {
+        display: flex;
+        gap: clamp(16px, 3vw, 34px);
+        border-top: 1px solid var(--rule);
+        padding: 22px 0;
+        transition-duration: 0.6s;
+    }
+
+    .time {
+        flex: 0 0 84px;
+        font-size: 19px;
+        letter-spacing: 0.04em;
+        color: var(--ink-soft);
+    }
+
+    .body {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .what {
+        font-size: clamp(21px, 2.4vw, 25px);
+    }
+
+    .aside {
+        font-style: italic;
+        color: var(--ink-faint);
+    }
+
+    .body p {
+        margin: 5px 0 0;
+        color: var(--ink-soft);
+    }
+</style>

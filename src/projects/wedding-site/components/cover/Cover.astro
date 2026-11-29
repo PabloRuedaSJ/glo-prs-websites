@@ -1,0 +1,27 @@
+---
+import CoverBox from './CoverBox.astro'
+import CoverHeader from './CoverHeader.astro'
+import CoverHeadline from './CoverHeadline.astro'
+import CoverSepLine from './CoverSepLine.astro'
+import CoverFooter from './CoverFooter.astro'
+import { couple, cover, weddingDateAndPlace } from '../../content/constants.ts';
+---
+
+<CoverBox>
+    <CoverHeader leftText={cover.leftText} rightText={cover.rightText}/>
+    <CoverHeadline
+        overline={cover.overline}
+        underline={cover.underline}
+        bride={couple.bride}
+        groom={couple.groom}
+    />
+    <CoverSepLine />
+    <CoverFooter
+        day={weddingDateAndPlace.day}
+        month={weddingDateAndPlace.monthText}
+        year={weddingDateAndPlace.year}
+        city={weddingDateAndPlace.city}
+        venue={weddingDateAndPlace.venue}
+        footerText={cover.footerText}
+    />
+</CoverBox>

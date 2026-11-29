@@ -1,0 +1,175 @@
+---
+import { navigation, couple } from '../../content/constants.ts';
+---
+<header class="header-mobile" id="site-header-mobile">
+    <div class="bar">
+        <p class="title">{couple.names}</p>
+        <button
+            class="burger"
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Abrir índice"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+        >
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+        </button>
+    </div>
+    <nav id="mobile-menu" class="menu" hidden>
+        {
+            navigation.map((item) => (
+                <a href={`#${item.id}`}>
+                    <span class="numeral">{item.numeral}</span>
+                    <span class="label">{item.nav}</span>
+                </a>
+            ))
+        }
+    </nav>
+</header>
+
+<style>
+    .header-mobile {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        background: #f8fef3;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    @media (max-width: 767px) {
+        .header-mobile {
+            display: block;
+        }
+    }
+
+    .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 16px;
+        height: 64px;
+    }
+
+    .title {
+        font-family: "Pinyon Script", sans-serif;
+        font-size: 34px;
+        font-weight: lighter;
+        line-height: 1;
+        margin: 0;
+        color: black;
+        transition: font-size 0.4s ease;
+    }
+
+    .header-mobile.scrolled .title {
+        font-size: 26px;
+    }
+
+    .burger {
+        flex: 0 0 auto;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        padding: 0;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+
+    .burger-line {
+        display: block;
+        width: 24px;
+        height: 1.5px;
+        background: var(--ink);
+        transition: transform 0.3s var(--ease), opacity 0.2s ease;
+    }
+
+    .burger[aria-expanded='true'] .burger-line:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .burger[aria-expanded='true'] .burger-line:nth-child(2) {
+        opacity: 0;
+    }
+
+    .burger[aria-expanded='true'] .burger-line:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--rule);
+        background: #f8fef3;
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+
+    .menu[hidden] {
+        display: none;
+    }
+
+    .menu a {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        padding: 14px 20px;
+        text-decoration: none;
+        border-bottom: 1px dotted var(--rule-dotted);
+    }
+
+    .menu a:last-child {
+        border-bottom: 0;
+    }
+
+    .numeral {
+        min-width: 2.5em;
+        color: var(--ink-faint);
+        font-size: 14px;
+        letter-spacing: 0.18em;
+    }
+
+    .label {
+        font-size: 20px;
+    }
+</style>
+
+<script>
+    const header = document.querySelector<HTMLElement>('#site-header-mobile');
+    const toggle = document.querySelector<HTMLButtonElement>('#mobile-menu-toggle');
+    const menu = document.querySelector<HTMLElement>('#mobile-menu');
+
+    if (header && toggle && menu) {
+        const setOpen = (open: boolean) => {
+            menu.hidden = !open;
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Cerrar índice' : 'Abrir índice');
+        };
+
+        toggle.addEventListener('click', () => {
+            setOpen(menu.hidden);
+        });
+
+        menu.addEventListener('click', (event) => {
+            if ((event.target as HTMLElement).closest('a')) setOpen(false);
+        });
+
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 0);
+        });
+
+        // Close the menu when leaving mobile widths
+        window.matchMedia('(min-width: 768px)').addEventListener('change', (event) => {
+            if (event.matches) setOpen(false);
+        });
+    }
+</script>

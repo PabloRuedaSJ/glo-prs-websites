@@ -1,0 +1,41 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+
+interface Props {
+    id: string;
+    title: string;
+    chapter_label: string;
+    ordinal: string;
+    heading_lede: string;
+}
+
+const { id, title, chapter_label, ordinal, heading_lede } = Astro.props as Props;
+---
+
+<section id={id} data-chapter={chapter_label}>
+    <SectionHeading
+        ordinal={ordinal}
+        title={title}
+        lede={heading_lede}
+    />
+
+    <div class="list">
+        <slot name="list" />
+    </div>
+</section>
+
+<style>
+    section {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 100px 24px 110px;
+    }
+
+    .list {
+        margin-top: 44px;
+    }
+
+    .list > :global(:last-child) {
+        border-bottom: 1px solid var(--rule);
+    }
+</style>

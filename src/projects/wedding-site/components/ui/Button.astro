@@ -1,0 +1,46 @@
+---
+interface Props {
+    url?: string;
+    inverted?: boolean;
+}
+
+const { url, inverted = false} = Astro.props as Props;
+
+const content = Astro.slots.has('default')
+    ? (await Astro.slots.render('default')).trim()
+    : '';
+---
+{content && (
+    <a class:list={["button", { "button--inverted": inverted }]} href={url} target="_blank" rel="noreferrer" set:html={content} />
+)}
+
+<style>
+    .button {
+        display: inline-block;
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 12px 26px;
+        font-size: 14px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .button:hover {
+        background: var(--ink);
+        color: var(--paper);
+    }
+
+    .button--inverted {
+        border: 1px solid var( --on-dark);
+        color: var( --on-dark);
+        background: var(--dark-card);
+    }
+    .button--inverted:hover {
+        border: 1px solid #9fc3a8;
+        background: #9fc3a8;
+        color: var(--ink);
+    }
+</style>

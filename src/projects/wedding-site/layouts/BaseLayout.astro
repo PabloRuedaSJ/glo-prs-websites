@@ -1,0 +1,53 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import HeaderBar from '../components/layout/HeaderBar.astro';
+import HeaderBarMobile from '../components/layout/HeaderBarMobile.astro';
+import Ribbon from '../components/layout/Ribbon.astro';
+import '../styles/global.css';
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const {
+    title = 'Nuevo capítulo',
+    description =
+        'Una novela coral en seis capítulos.',
+} = Astro.props as Props;
+---
+
+<html lang="es" dir="ltr">
+    <head>
+        <BaseHead title={title} description={description} />
+    </head>
+    <body>
+        <HeaderBar />
+        <HeaderBarMobile />
+        <Ribbon />
+        <main id="content">
+            <slot />
+        </main>
+        <div data-leaves></div>
+        <script>
+            import '../scripts/easterEggs.ts';
+            import '../scripts/revealOnScroll.ts';
+            import '../scripts/genreStamp.ts';
+            import '../scripts/ribbon.ts';
+        </script>
+    </body>
+</html>
+
+<style>
+    #content {
+        position: relative;
+    }
+
+    [data-leaves] {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 65;
+        overflow: hidden;
+    }
+</style>

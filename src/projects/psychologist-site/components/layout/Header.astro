@@ -1,0 +1,44 @@
+---
+import { nav, base, site } from '../../content/constants.ts';
+---
+
+<header id="psy-header">
+	<a href={base} class="logo-link"><img class="logo" src={`${base}img/logo.png`} alt={`Logo ${site.name}`} /></a>
+	<nav>
+		{nav.map((n) => <a class="nav-item" href={n.href}>{n.label}</a>)}
+	</nav>
+</header>
+
+<script>
+	// Shadow under the bar once the page is scrolled
+	const header = document.getElementById('psy-header');
+	const toggle = () => header?.classList.toggle('scrolled', window.scrollY > 40);
+	window.addEventListener('scroll', toggle, { passive: true });
+	toggle();
+</script>
+
+<style>
+	header {
+		position: fixed;
+		top: 0; left: 0; right: 0;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: var(--header-h);
+		padding: 0 55px 0 16px;
+		background: white;
+		box-shadow: 0 0 0 0 white;
+		transition: box-shadow 0.2s;
+	}
+	header:global(.scrolled) { box-shadow: 0 0 3px 0.1px black; }
+	.logo { height: 35px; width: auto; margin: 10px 10px 10px 0; display: block; }
+	nav { display: flex; }
+	.nav-item { color: var(--purple-dark); padding-right: 15px; font-size: 20px; }
+	.nav-item:last-child { padding-right: 0; }
+	.nav-item:hover { color: var(--pink); }
+	@media (max-width: 700px) {
+		header { padding-right: 16px; }
+		.nav-item { font-size: 16px; }
+	}
+</style>

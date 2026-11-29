@@ -1,0 +1,38 @@
+
+<section id="main">
+
+    <div class="cover">
+
+        <div class="inner-rule"></div>
+
+        <slot />
+        
+    </div>
+
+</section>
+
+<style>
+    #main {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 120px 24px 80px;
+    }
+
+    .cover {
+        max-width: 880px;
+        width: 100%;
+        border: 1px solid var(--ink);
+        padding: clamp(28px, 5vw, 64px);
+        position: relative;
+        background: linear-gradient(var(--paper), var(--paper-2));
+    }
+
+    .inner-rule {
+        position: absolute;
+        inset: 9px;
+        border: 1px solid var(--rule-strong);
+        pointer-events: none;
+    }
+</style>

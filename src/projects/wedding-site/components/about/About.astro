@@ -1,0 +1,39 @@
+---
+import AboutLayout from './AboutLayout.astro';
+import AboutStory from './AboutStory.astro';
+
+import Photo from '../ui/Photo.astro';
+import PicI from '../../content/pics/pic-1.png';
+
+
+import {couple, navigation, weddingDateAndPlace} from '../../content/constants.ts';
+
+const chapter = navigation[0];
+---
+
+<AboutLayout 
+    id={chapter.id} 
+    title={chapter.title} 
+    chapter_label={`Cap. ${chapter.numeral} · ${chapter.nav}`}
+    ordinal={chapter.ordinal} 
+    heading_lede="La historia hasta el momento"
+>
+    <Fragment slot="main_content">
+        <AboutStory
+            bride={couple.bride}
+            groom={couple.groom}
+            day={weddingDateAndPlace.day}
+            month={weddingDateAndPlace.monthText}
+            year={weddingDateAndPlace.year}
+        />
+    </Fragment>
+    <Fragment slot="side_content">
+        <Photo
+            src={PicI}
+            alt="Fotografía de Teresa y Pablo, 2025"
+            placeholder="Lámina I — Teresa y Pablo"
+            caption="Lám. I — Teresa demostrando su amor"
+            height="350px"
+        />
+    </Fragment> 
+</AboutLayout>

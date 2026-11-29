@@ -1,0 +1,30 @@
+---
+interface Props {
+    fleuron: string;
+    lede: string;
+    text: string;
+}
+
+const { fleuron, lede, text } = Astro.props as Props;
+---
+
+<div class="fleuron">{fleuron}</div>
+<p class="lede">{lede}</p>
+<p class="text">{text}</p>
+
+<style>
+    .fleuron {
+        font-size: 18px;
+    }
+
+    .lede {
+        margin: 16px 0 0;
+    }
+
+    .text {
+        margin: 8px auto 0;
+        max-width: 46ch;
+        color: var(--ink-soft);
+        text-wrap: pretty;
+    }
+</style>

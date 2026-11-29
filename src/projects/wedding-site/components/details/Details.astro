@@ -1,0 +1,52 @@
+---
+import CardSectionLayout from '../ui/CardSectionLayout.astro';
+import Photo from '../ui/Photo.astro';
+import Card from '../ui/Card.astro';
+
+import PicII from '../../content/pics/pic-2.png';
+
+import { weddingDateAndPlace, navigation } from '../../content/constants.ts';
+
+const chapter = navigation[1];
+---
+
+<CardSectionLayout 
+    id={chapter.id}
+    title={chapter.title} 
+    chapter_label={`Cap. ${chapter.numeral} · ${chapter.nav}`}
+    ordinal={chapter.ordinal} 
+    heading_lede="Coordenadas exactas del desenlace"
+>
+    <Fragment slot="cards">
+        <Photo
+            src={PicII}
+            alt="Fotografía del recinto"
+            placeholder="Lámina II — El recinto"
+            caption="Lám. II — El recinto"
+            height="300px"
+        />
+
+        <Card   
+                title="El día"
+                highlighted={`${Number(weddingDateAndPlace.day)} de ${weddingDateAndPlace.monthText} de ${weddingDateAndPlace.year}`}
+                highlightedSub={`A las ${weddingDateAndPlace.ceremonyAt}`}
+        >
+            <Fragment slot="text-content">
+                Puertas a las <strong>{weddingDateAndPlace.doorsAt}</strong>, ceremonia a
+                las <strong>{weddingDateAndPlace.ceremonyAt}</strong>. 
+                Se ruega ser más puntuales que la novia. Sabéis que es fácil.
+            </Fragment>
+        </Card>
+
+        <Card   title="El escenario"
+                highlighted={weddingDateAndPlace.venue}
+                highlightedSub={weddingDateAndPlace.city}
+                buttonText="Ver mapa"
+                buttonUrl={weddingDateAndPlace.mapsUrl}
+        >
+            <Fragment slot="text-content">
+                Jardín amplio, el atardecer de Octubre, las luces encendiendose. 
+            </Fragment>
+        </Card>
+    </Fragment>
+</CardSectionLayout>

@@ -1,0 +1,74 @@
+---
+interface Props {
+    /** Order mark, e.g. "§1". */
+    mark: string;
+    question: string;
+    /** Answer as HTML: allows <strong>, links, etc. */
+    answer: string;
+}
+
+const { mark, question, answer } = Astro.props as Props;
+---
+
+<details>
+    <summary>
+        <span class="mark">{mark}</span>
+        <span class="q">{question}</span>
+        <span class="plus">＋</span>
+    </summary>
+    <p set:html={answer} />
+</details>
+
+<style>
+    details {
+        border-top: 1px solid var(--rule);
+    }
+
+    summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        gap: 14px;
+        align-items: baseline;
+        padding: 20px 4px;
+        font-size: clamp(20px, 2.3vw, 24px);
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    summary:hover {
+        background: #edf6ea;
+    }
+
+    .mark {
+        color: #9fc3a8;
+        font-size: 13px;
+    }
+
+    .q {
+        flex: 1;
+    }
+
+    .plus {
+        color: #9fc3a8;
+        transition: transform 0.25s var(--ease);
+    }
+
+    details[open] .plus {
+        transform: rotate(45deg);
+    }
+
+    details p {
+        margin: 0;
+        padding: 0 4px 24px 40px;
+        color: var(--ink-soft);
+        animation: bkUnfold 0.35s ease-out;
+    }
+
+    details :global(strong) {
+        font-weight: 600;
+        color: var(--ink);
+    }
+</style>

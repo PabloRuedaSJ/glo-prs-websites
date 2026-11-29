@@ -1,0 +1,49 @@
+---
+
+interface Props {
+    overline?: string;
+    underline?: string;
+    bride?: string;
+    groom?: string;
+}
+
+const { overline, underline, bride, groom } = Astro.props;
+---
+
+<p class="overline">{overline}</p>
+
+<h1 data-cover-title>
+    {bride} <span class="amp">&amp;</span> {groom}
+</h1>
+<p class="underline">{underline}</p>
+
+<style>
+    h1 {
+        margin: 14px 0 0;
+        text-align: center;
+        font-family: var(--script);
+        font-weight: 400;
+        font-size: clamp(52px, 11vw, 116px);
+        line-height: 1.06;
+        letter-spacing: 0;
+    }
+    
+    .overline , .underline {
+        text-align: center;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+    }
+    .overline {
+        font-size: 12px;
+        margin: clamp(28px, 6vw, 52px) 0 0;
+    }
+    .underline {
+        font-size: 32px;
+        margin: 0 0 clamp(12px, 3vw, 24px);
+    }
+
+   .amp {
+        color: var(--ink-faint);
+    }
+</style>

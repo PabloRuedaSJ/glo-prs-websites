@@ -1,0 +1,81 @@
+---
+import { navigation, couple } from '../../content/constants.ts';
+
+---
+<header class="header" id="site-header">
+	<div class="header-top">
+        <p class="title">{couple.names}</p>
+    </div>
+    <nav>
+        {
+            navigation.map((item) => (
+                <a href={`#${item.id}`}>
+                    {item.numeral} · {item.nav}
+                </a>
+            ))
+        }
+    </nav>
+</header>
+
+<style>
+	.header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        background: #f8fef3;
+        border-bottom: 1px solid var(--rule);
+	}
+
+    .header-top {
+        height: 10vh;
+        margin: 0;
+        overflow: hidden;
+        transition: height 0.5s ease;
+    }
+    .title {
+        font-family: "Pinyon Script", sans-serif;
+        text-align: center;
+        font-size: 72px;
+        margin: 0;
+        color: black;
+        font-weight: lighter;
+        transition: transform 0.5s ease;
+    }
+    nav {
+        display: flex;
+		justify-content: space-evenly;
+        padding: 0 10%;
+        padding-bottom: 1.7vh;
+        padding-top: 1.7vh;
+    }
+    .header.scrolled .header-top {
+        height: 0;
+    }
+    .header.scrolled .title {
+        transform: translateY(-100%);
+    }
+    a {
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline wavy 0.1em var(--accent);
+    }
+
+    /* Mobile uses HeaderBarMobile.astro instead */
+    @media (max-width: 767px) {
+        .header {
+            display: none;
+        }
+    }
+</style>
+
+<script>
+    // Adds .scrolled class to header when scrolling down
+  const header = document.querySelector<HTMLElement>('#site-header');
+
+  window.addEventListener('scroll', () => {
+    header?.classList.toggle('scrolled', window.scrollY > 0);
+  });
+</script>

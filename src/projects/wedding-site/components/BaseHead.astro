@@ -1,0 +1,33 @@
+---
+import { site } from '../content/constants.ts'
+
+interface Props {
+    title: string;
+    description: string;
+}
+
+const { title, description } = Astro.props as Props;
+const canonical = new URL(Astro.url.pathname, site.url);
+---
+
+<meta charset="utf-8" />
+<meta name="description" content={description} />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#F8FEF3" />
+<link rel="icon" type="image/svg+xml" href="/wedding-site/favicon.svg" />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={`${site.title} — ${title}`} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link 
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Pinyon+Script&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+ >
+
+<meta name="generator" content={Astro.generator} />
+<title>{site.title} — {title}</title>

@@ -1,0 +1,57 @@
+---
+import Button from '../ui/Button.astro';
+import { base, colors } from '../../content/constants.ts';
+
+const plans = [
+	{ title: 'Lorem', rows: [['Ipsum 4', '160€', '144€'], ['Ipsum 12', '480€', '384€']] },
+	{ title: 'Ipsum', rows: [['Dolor 4', '240€', '216€'], ['Dolor 12', '720€', '576€']] },
+];
+---
+
+<section>
+	<div class="content">
+		<h3 class="pink">LOREM IPSUM</h3>
+		<h1 class="purple">Dolor sit amet</h1>
+		<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+		<div class="cards">
+			{plans.map((p) => (
+				<div class="card">
+					<h1>{p.title}</h1>
+					{p.rows.map(([label, old, now]) => <p>{label}: <s>{old}</s> {now}</p>)}
+				</div>
+			))}
+		</div>
+		<div class="cta"><Button href={`${base}contacto/`} color={colors.pink}>Contacto</Button></div>
+	</div>
+	<div class="image"><div class="overlay"></div></div>
+</section>
+
+<style>
+	section { margin-top: 50px; display: grid; min-height: 500px; grid-template-columns: 1.25fr 0.75fr; }
+	h1, h3, p { font-weight: normal; }
+	.pink { color: var(--pink); }
+	.purple { color: var(--purple-dark); }
+	.content { padding-top: 30px; display: flex; flex-direction: column; margin: 0 auto; max-width: 950px; width: 55%; }
+	.content > p { text-align: justify; }
+	.cards { display: flex; justify-content: space-around; }
+	.card {
+		min-width: 250px; margin: 10px; padding: 16px;
+		background: rgb(247, 245, 245) url(/psychologist-site/img/logo.png) right / contain no-repeat;
+		box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
+	}
+	.card p { margin: 5px 0; }
+	.card h1 { font-size: 22px; margin: 10px 0; font-weight: bold; color: var(--purple-deep); }
+	.cta { display: flex; justify-content: center; margin: 20px; }
+	.image { display: flex; background: url(/psychologist-site/img/table.jpg) center / cover no-repeat; }
+	.overlay { width: 100%; height: 100%; background: rgba(255, 255, 255, 0.4); }
+	@media (max-width: 1000px) { .content { width: 90%; } }
+	@media (max-width: 875px) {
+		.content { width: 95%; }
+		.content h3 { padding-top: 25px; margin-bottom: 5px; }
+	}
+	@media (max-width: 700px) {
+		section { grid-template-columns: 1fr; }
+		.image { height: 150px; }
+	}
+	@media (max-width: 500px) { .cards { flex-direction: column; align-items: center; } }
+</style>

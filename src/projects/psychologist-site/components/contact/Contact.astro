@@ -1,0 +1,64 @@
+---
+import PageBanner from '../prices/PageBanner.astro';
+import Button from '../ui/Button.astro';
+import { site, colors } from '../../content/constants.ts';
+---
+
+<PageBanner title="Contacta" img="/psychologist-site/img/contact-bg.jpg" top={false} />
+<div class="wrap">
+	<h1>Contacta</h1>
+	<div class="cols">
+		<form id="contact-form" novalidate>
+			<input name="name" type="text" placeholder="Nombre" required />
+			<span class="err" data-for="name"></span>
+			<input name="email" type="email" placeholder="E-mail" required />
+			<span class="err" data-for="email"></span>
+			<textarea name="description" rows="6" placeholder="Motivo de consulta" required></textarea>
+			<span class="err" data-for="description"></span>
+			<div class="cta"><Button type="submit" color={colors.pink}>Enviar</Button></div>
+			<p id="form-ok" hidden>Mensaje preparado (demo: no se envía a ningún sitio).</p>
+		</form>
+		<div class="info">
+			<p><span class="ico">⌂</span>{site.city}</p>
+			<p><span class="ico">in</span><a href="#">{site.name}</a></p>
+			<p><span class="ico">@</span><a href="#">@usuario</a></p>
+		</div>
+	</div>
+</div>
+
+<script>
+	// Demo form: client-side validation only, nothing is sent
+	const form = document.getElementById('contact-form') as HTMLFormElement | null;
+	form?.addEventListener('submit', (e) => {
+		e.preventDefault();
+		let ok = true;
+		for (const el of Array.from(form.elements) as HTMLInputElement[]) {
+			if (!el.name) continue;
+			const msg = !el.value.trim() ? 'Requerido' : el.type === 'email' && !el.validity.valid ? 'Email inválido' : '';
+			const slot = form.querySelector(`[data-for="${el.name}"]`);
+			if (slot) slot.textContent = msg;
+			if (msg) ok = false;
+		}
+		const done = document.getElementById('form-ok');
+		if (done) done.hidden = !ok;
+		if (ok) form.reset();
+	});
+</script>
+
+<style>
+	.wrap { width: 85%; margin: 1rem auto; }
+	h1 { color: var(--purple-dark); }
+	.cols { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+	form { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; }
+	input, textarea {
+		padding: 6px 10px; max-width: 850px; color: var(--purple);
+		border: solid 1px var(--purple); border-radius: 5px; font: inherit;
+	}
+	input:focus, textarea:focus { outline: 0; }
+	.err { color: red; font-size: 14px; }
+	.cta { display: flex; justify-content: center; }
+	.info p { display: flex; align-items: center; font-size: 18px; margin: 0; padding: 0.25rem 0; }
+	.info a:hover { color: var(--pink); }
+	.ico { display: inline-block; width: 32px; margin-right: 10px; text-align: center; font-size: 22px; font-weight: bold; color: var(--purple); }
+	@media (max-width: 600px) { .cols { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,28 @@
+---
+interface Props {
+    symbol: string;
+    label: string;
+}
+
+const { symbol, label } = Astro.props as Props;
+---
+
+<button data-acorn type="button" title={label} aria-label={label}>
+    {symbol}
+</button>
+
+<style>
+    [data-acorn] {
+        margin-top: 26px;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        font-size: 26px;
+        color: var(--ink-faint);
+        animation: bkSway 6s ease-in-out infinite;
+    }
+
+    [data-acorn]:hover {
+        color: var(--ink-soft);
+    }
+</style>

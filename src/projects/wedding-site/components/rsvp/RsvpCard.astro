@@ -1,0 +1,81 @@
+---
+import Button from '../ui/Button.astro';
+
+interface Props {
+    stamp: string;
+    intro: string;
+    cta_label: string;
+    cta_url: string;
+    marginalia?: string;
+}
+
+const { stamp, intro, cta_label, cta_url, marginalia } =
+    Astro.props as Props;
+---
+
+<div data-reveal class="card" style="transition-delay:.05s">
+    <div class="stamp">{stamp}</div>
+    <p class="intro">{intro}</p>
+    <div class="cta">
+        <Button url={cta_url} inverted>
+            {cta_label}
+        </Button>
+    </div>
+    {marginalia && <p class="marginalia">{marginalia}</p>}
+    <slot />
+</div>
+
+<style>
+    .card {
+        background: var(--paper);
+        border: 1px solid var(--rule-strong);
+        padding: clamp(28px, 4.5vw, 46px);
+        text-align: center;
+        position: relative;
+        margin-top: 36px;
+    }
+
+    .stamp {
+        position: absolute;
+        top: -14px;
+        right: clamp(18px, 4vw, 40px);
+        background: var(--paper);
+        border: 1.5px solid var(--accent);
+        color: var(--accent);
+        border-radius: 999px;
+        padding: 7px 16px;
+        font-size: 11px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        transform: rotate(-5deg);
+    }
+
+    .intro {
+        margin: 0 auto;
+        max-width: 48ch;
+        font-size: clamp(22px, 2.8vw, 27px);
+        text-wrap: pretty;
+    }
+
+    .cta {
+        margin-top: 18px;
+        margin-bottom: 44px;
+    }
+
+    .marginalia {
+        margin: 22px 0 0;
+        font-size: 23px;
+    }
+
+    @media (max-width: 640px) {
+        .card {
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            width: 100vw;
+            border-left: 0;
+            border-right: 0;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+    }
+</style>

@@ -1,0 +1,28 @@
+---
+import FaqLayout from './FaqLayout.astro';
+import FaqEntry from './FaqEntry.astro';
+
+import { faqs, navigation } from '../../content/constants.ts';
+
+const chapter = navigation[4];
+---
+
+<FaqLayout
+    id={chapter.id}
+    title={chapter.title}
+    chapter_label={`Cap. ${chapter.numeral} · ${chapter.nav}`}
+    ordinal={chapter.ordinal}
+    heading_lede="Apéndice de consultas, ordenado por urgencia emocional"
+>
+    <Fragment slot="list">
+        {
+            faqs.map((faq, i) => (
+                <FaqEntry
+                    mark={`${i + 1}`}
+                    question={faq.question}
+                    answer={faq.answer}
+                />
+            ))
+        }
+    </Fragment>
+</FaqLayout>
